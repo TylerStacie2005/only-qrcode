@@ -42,6 +42,7 @@ import jsQR from "jsqr";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { maybeShowInterstitial } from "./ads/adsService";
+import { MoreAppsDialog, MORE_APPS_LABEL } from "./moreApps/MoreAppsDialog";
 
 // ── Icon definitions ──
 
@@ -426,6 +427,7 @@ type TitlePosition = "top" | "bottom" | "none";
 
 function App() {
   const [mode, setMode] = useState<Mode>("create");
+  const [moreAppsOpen, setMoreAppsOpen] = useState(false);
   const [text, setText] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
   const [maxQrSize, setMaxQrSize] = useState(512);
@@ -1429,7 +1431,17 @@ function App() {
         </Stack>
       )}
 
-      <Box sx={{ mt: 4, textAlign: "center" }}>
+      <Stack direction="row" spacing={3} sx={{ mt: 4, justifyContent: "center" }}>
+        <Link
+          component="button"
+          type="button"
+          variant="caption"
+          color="text.secondary"
+          underline="hover"
+          onClick={() => setMoreAppsOpen(true)}
+        >
+          {MORE_APPS_LABEL}
+        </Link>
         <Link
           component="button"
           type="button"
@@ -1440,7 +1452,8 @@ function App() {
         >
           Privacy Policy
         </Link>
-      </Box>
+      </Stack>
+      <MoreAppsDialog open={moreAppsOpen} onClose={() => setMoreAppsOpen(false)} self="onlyqrcode" />
 
       <Snackbar
         open={toast.open}
