@@ -46,7 +46,7 @@ Secondary: Productivity
 Initial release! Generate and customize QR codes.
 
 ## Copyright
-2026 Tyler Mecham
+2027 Tyler Mecham
 
 ## Support URL
 https://github.com/TylerStacie2005/only-qrcode/issues
